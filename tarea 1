@@ -1,0 +1,176 @@
+hands-on 1
+
+public class DiscretsMaths {
+
+    public static void main(String[] args){
+
+        //declaracion de variables :) o data set
+        double[] x = {1,2,3,4,5}; //6,7,8,9};
+        double[] y = {2,4,6,8,10}; //30,35,40,45};
+
+        // llamadas a los metodos de la clase mediante el objeto operations
+        simpleLinearRegression operations = new simpleLinearRegression(x, y);
+        operations.showData();
+        operations.sumX();
+        operations.sumY();
+        operations.sumXY();
+        operations.x2();
+        operations.Beta0();
+        operations.Beta1();
+        operations.prediccion();
+        operations.Prediccion2();
+        operations.Prediccion3();
+        operations.Prediccion4();
+        operations.Prediccion5();
+
+    }
+
+}
+
+
+
+clase 2
+import java.util.Arrays;
+
+public class simpleLinearRegression {
+    // Datos que no se modificaran ya que los pasamos mediante llamada de objeto en la otra clase
+    private double[] Fire = {};
+    private double[] ICE = {};
+
+    // Declaracion de variables
+    double sumaX = 0;
+    double sumaY = 0;
+    double sumaXY = 0;
+    double sumaX2 = 0;
+    double beta0 = 0;   // interseccion
+    double beta1 = 0;   // linea de la grafica
+    double prediccion = 0;
+    double prediccion2 = 0;
+    double prediccion3 = 0;
+    double Prediccion4 = 0;
+    double Prediccion5 = 0;
+
+    double[] arreglo = new double[9]; // Creamos arreglo definido con la cantidad de valores osea 9
+
+
+    // Constructor que recibe los argumentos del objeto en llamada de la otra clase
+    simpleLinearRegression(double[] Fire, double[] ICE) { //Instancias creadas donde se almacenara lo que pasamos en la llamada del objeto de la otra clase
+        this.Fire = Fire;
+        this.ICE = ICE;
+    }
+
+
+    //  Mostrar los datos que tienen los arreglos X , Y
+    public void showData() {
+        System.out.println("=========DATA SET========");
+        System.out.println("Datos de Columna X = : " + Arrays.toString(Fire));//toString es la Funcion que cambia el tipo de dato del arreglo a STRING
+        System.out.println("Datos de Columna Y = : " + Arrays.toString(ICE));
+        System.out.print("\n");
+    }
+
+    public void sumX() {
+        System.out.println("=========CALCULOS========");
+        for (int i = 0; i < Fire.length; i++) {
+            sumaX += Fire[i];
+        }
+        System.out.println("Suma columna X: " + sumaX);
+    }
+
+    public void sumY() {
+        for (int i = 0; i < Fire.length; i++) {
+            sumaY += ICE[i];
+        }
+        System.out.println("Suma columna Y: " + sumaY);
+    }
+
+    public void sumXY() {
+
+        for (int i = 0; i < Fire.length; i++) {
+            double juancho = Fire[i] * ICE[i];
+
+            arreglo[i] = juancho;
+            //double[] arreglo es donde guardaremos nuestros datos multilicados de x , y
+        }
+
+        System.out.println("Columna XY: " + Arrays.toString(arreglo));
+
+        for (int i = 0; i < arreglo.length; i++) {
+            sumaXY += arreglo[i];
+        }
+
+        System.out.println("Suma Columna XY: " + sumaXY);
+
+    }
+
+    public void x2() {
+        for (int i = 0; i < Fire.length; i++) {
+            sumaX2 += Fire[i] * Fire[i];
+        }
+
+        System.out.println("Suma Columna Sales^2: " + sumaX2);
+        System.out.print("\n");
+
+    }
+    public double Beta0() {
+        System.out.println("=========BETAS========");
+        // con la formula de beta 0 obtenemos sus datos para poder sacar la pendiante osea beta1
+        beta0 = (beta0 * sumaXY - sumaX * sumaY) / (beta0 * sumaX2 - sumaX * sumaX);
+        // (0 * xy - X * Y) / (0 * X2 - X * X);
+
+        System.out.println(" Beta 1 = " + beta0);
+
+        return beta0;
+    }
+
+    public double Beta1(){
+
+         beta1 = (sumaY - beta0 * sumaX) / beta0;
+
+        System.out.println(" Beta 0 = " + beta1);
+        System.out.print("\n");
+        return beta1;
+    }
+
+
+    public double prediccion(){
+        System.out.println("=========PREDICCIONES========");
+         prediccion = beta1 + beta0 * 5;
+
+        System.out.println(" prediccion 1 = " + prediccion);
+
+        return prediccion;
+    }
+
+    public double Prediccion2(){
+
+        prediccion2 = beta1 + beta0 * 10;
+
+        System.out.println(" prediccion 2 = " + prediccion2);
+
+        return prediccion2;
+    }
+    public double Prediccion3(){
+
+        prediccion3 = beta1 +beta0 * 15;
+
+        System.out.println(" prediccion 3 = " + prediccion3);
+
+        return prediccion3;
+    }
+    public double Prediccion4(){
+
+        Prediccion4 = beta1 + beta0 * 50;
+
+        System.out.println(" prediccion 4 = " + Prediccion4);
+
+        return Prediccion4;
+    }
+    public double Prediccion5(){
+        Prediccion5 = beta1 + beta0 * 100 ;
+
+        System.out.println(" prediccion 5 = " + Prediccion5);
+
+        return Prediccion5;
+    }
+}
+
